@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>当前时间</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #0f0f0f;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.clock {
+  text-align: center;
+  color: #fff;
+}
+.time {
+  font-size: 6rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: #00ff88;
+  text-shadow: 0 0 40px rgba(0,255,136,0.3);
+}
+.date {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  color: #888;
+  letter-spacing: 0.05em;
+}
+</style>
+</head>
+<body>
+<div class="clock">
+  <div class="time" id="time">--:--:--</div>
+  <div class="date" id="date">----年--月--日 星期-</div>
+</div>
+<script>
+const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function update() {
+  const now = new Date();
+  document.getElementById('time').textContent =
+    `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  document.getElementById('date').textContent =
+    `${now.getFullYear()}年${pad(now.getMonth()+1)}月${pad(now.getDate())}日 星期${weekDays[now.getDay()]}`;
+}
+
+update();
+setInterval(update, 1000);
+</script>
+</body>
+</html>
